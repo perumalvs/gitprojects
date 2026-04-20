@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Git Trail - Learn Git by Doing</title>
+  <meta name="description" content="A hands-on mini website to learn core Git commands and workflow." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="hero">
+    <div class="hero__badge">Hands-on Git Playground</div>
+    <h1>Git Trail</h1>
+    <p>
+      Learn Git like a real developer: understand the flow, memorize useful commands,
+      and test yourself with a quick quiz.
+    </p>
+    <a href="#starter-pack" class="hero__cta">Start Learning</a>
+  </header>
+
+  <main>
+    <section id="starter-pack" class="panel reveal">
+      <h2>1) Starter Pack Commands</h2>
+      <p>These are the first commands you will use in almost every project.</p>
+      <div class="command-grid">
+        <article class="command-card">
+          <h3>Initialize a repo</h3>
+          <code>git init</code>
+          <p>Creates a new Git repository in the current folder.</p>
+        </article>
+        <article class="command-card">
+          <h3>Check status</h3>
+          <code>git status</code>
+          <p>Shows changed files and which stage they are in.</p>
+        </article>
+        <article class="command-card">
+          <h3>Stage files</h3>
+          <code>git add .</code>
+          <p>Moves all tracked changes into the staging area.</p>
+        </article>
+        <article class="command-card">
+          <h3>Create commit</h3>
+          <code>git commit -m "message"</code>
+          <p>Saves a snapshot of staged changes with a description.</p>
+        </article>
+        <article class="command-card">
+          <h3>View history</h3>
+          <code>git log --oneline --graph</code>
+          <p>Displays a compact visual of commit history.</p>
+        </article>
+        <article class="command-card">
+          <h3>Connect remote</h3>
+          <code>git remote add origin &lt;url&gt;</code>
+          <p>Links your local repository to GitHub/GitLab.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="panel reveal">
+      <h2>2) Typical Daily Flow</h2>
+      <ol class="flow-list">
+        <li>Edit files for a small, clear change.</li>
+        <li>Run <code>git status</code> and review what changed.</li>
+        <li>Stage intentional files with <code>git add &lt;file&gt;</code>.</li>
+        <li>Commit with a meaningful message.</li>
+        <li>Pull latest changes before pushing.</li>
+        <li>Push your branch and open a pull request.</li>
+      </ol>
+    </section>
+
+    <section class="panel reveal">
+      <h2>3) Commit Message Formula</h2>
+      <p>Use this format to keep your history readable:</p>
+      <div class="formula">
+        <code>&lt;type&gt;: &lt;what changed and why&gt;</code>
+      </div>
+      <ul class="types-list">
+        <li><strong>feat:</strong> new user-facing feature</li>
+        <li><strong>fix:</strong> bug fix</li>
+        <li><strong>docs:</strong> documentation only</li>
+        <li><strong>refactor:</strong> internal code cleanup</li>
+        <li><strong>test:</strong> test changes</li>
+      </ul>
+    </section>
+
+    <section class="panel quiz reveal" id="quiz">
+      <h2>4) Quick Git Quiz</h2>
+      <p>Choose the best answer and check your understanding.</p>
+
+      <form id="git-quiz">
+        <fieldset>
+          <legend>Which command shows unstaged and staged changes?</legend>
+          <label><input type="radio" name="q1" value="a" /> git status</label>
+          <label><input type="radio" name="q1" value="b" /> git clone</label>
+          <label><input type="radio" name="q1" value="c" /> git push</label>
+        </fieldset>
+
+        <fieldset>
+          <legend>What is the main purpose of git add?</legend>
+          <label><input type="radio" name="q2" value="a" /> Delete files from history</label>
+          <label><input type="radio" name="q2" value="b" /> Stage changes for commit</label>
+          <label><input type="radio" name="q2" value="c" /> Upload changes to remote</label>
+        </fieldset>
+
+        <fieldset>
+          <legend>Best commit message?</legend>
+          <label><input type="radio" name="q3" value="a" /> stuff</label>
+          <label><input type="radio" name="q3" value="b" /> update things</label>
+          <label><input type="radio" name="q3" value="c" /> fix: handle null response in user API</label>
+        </fieldset>
+
+        <button type="submit">Check Score</button>
+      </form>
+
+      <p id="quiz-result" aria-live="polite"></p>
+    </section>
+
+    <section class="panel reveal">
+      <h2>5) Practice Missions</h2>
+      <div class="mission-grid">
+        <article>
+          <h3>Mission A</h3>
+          <p>Create a new repo and commit a README.</p>
+          <code>git init</code>
+        </article>
+        <article>
+          <h3>Mission B</h3>
+          <p>Create a branch named <code>feature/navbar</code>.</p>
+          <code>git switch -c feature/navbar</code>
+        </article>
+        <article>
+          <h3>Mission C</h3>
+          <p>Merge your feature branch into main.</p>
+          <code>git switch main && git merge feature/navbar</code>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Built for practice. Open dev tools and tweak it while you learn.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
